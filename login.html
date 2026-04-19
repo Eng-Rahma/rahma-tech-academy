@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>Login - Rahma Tech Academy</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial;
+    direction:rtl;
+    background:linear-gradient(120deg,#4A00E0,#00c3ff);
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+}
+
+.box{
+    background:white;
+    color:black;
+    padding:30px;
+    border-radius:15px;
+    width:300px;
+    text-align:center;
+}
+
+input{
+    width:90%;
+    padding:10px;
+    margin:10px 0;
+    border:1px solid #ddd;
+    border-radius:8px;
+}
+
+button{
+    background:#4A00E0;
+    color:white;
+    padding:10px;
+    border:none;
+    border-radius:8px;
+    width:100%;
+    cursor:pointer;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="box">
+
+<h2>👋 أهلاً بيك</h2>
+
+<input type="text" id="name" placeholder="اكتب اسمك">
+
+<button onclick="login()">دخول</button>
+
+</div>
+
+<script>
+function login(){
+    let name=document.getElementById("name").value;
+
+    if(name!=""){
+        localStorage.setItem("username",name);
+        window.location.href="index.html";
+    }else{
+        alert("اكتب اسمك");
+    }
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>Rahma Tech Academy</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial;
+    direction:rtl;
+    background:#f5f7ff;
+}
+
+/* NAV */
+nav{
+    background:#111;
+    color:white;
+    padding:15px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    position:fixed;
+    width:100%;
+    top:0;
+}
+
+nav a{
+    color:white;
+    margin:10px;
+    text-decoration:none;
+}
+
+/* HERO */
+.hero{
+    height:100vh;
+    background:linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.6)),
+    url("https://images.unsplash.com/photo-1518770660439-4636190af475") center/cover;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:white;
+    text-align:center;
+}
+
+.hero h1{
+    font-size:45px;
+}
+
+/* COURSES */
+.section{
+    padding:80px 20px;
+    text-align:center;
+}
+
+.cards{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+}
+
+.card{
+    width:220px;
+    margin:15px;
+    padding:20px;
+    border-radius:12px;
+    color:white;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:scale(1.05);
+}
+
+/* colors */
+.p{background:#ff416c;}
+.d{background:#1fa2ff;}
+.r{background:#00b09b;}
+.k{background:#f7971e;}
+
+footer{
+    background:#111;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAV -->
+<nav>
+
+<div>
+<h3>Rahma Tech Academy</h3>
+</div>
+
+<div>
+<span>👤 <span id="user"></span></span>
+<a href="dashboard.html">Dashboard</a>
+<a href="#courses">الكورسات</a>
+<a href="login.html" onclick="logout()">خروج</a>
+</div>
+
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+
+<div>
+<h1>منصة تعليم حقيقية 🚀</h1>
+<p>تعلم البرمجة - التصميم - الروبوت - للأطفال</p>
+</div>
+
+</div>
+
+<!-- COURSES -->
+<div class="section" id="courses">
+
+<h2>🔥 الكورسات المتاحة</h2>
+
+<div class="cards">
+
+<div class="card p" onclick="go('programming.html')">
+💻 البرمجة
+</div>
+
+<div class="card d" onclick="go('design.html')">
+🎨 التصميم
+</div>
+
+<div class="card r" onclick="go('robotics.html')">
+🤖 الروبوتيكس
+</div>
+
+<div class="card k" onclick="go('kids.html')">
+👶 الأطفال
+</div>
+
+</div>
+
+</div>
+
+<footer>
+© 2026 Rahma Tech Academy
+</footer>
+
+<script>
+
+// حماية الدخول
+let user = localStorage.getItem("username");
+
+if(!user){
+    window.location.href = "login.html";
+}
+
+document.getElementById("user").innerText = user;
+
+// فتح كورس
+function go(page){
+    window.location.href = page;
+}
+
+// logout
+function logout(){
+    localStorage.removeItem("username");
+}
+
+</script>
+
+</body>
+</html>

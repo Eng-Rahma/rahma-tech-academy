@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>Dashboard - Rahma Tech Academy</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial;
+    direction:rtl;
+    background:#f5f7ff;
+}
+
+nav{
+    background:#4A00E0;
+    color:white;
+    padding:15px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.container{
+    padding:30px;
+}
+
+.card{
+    background:white;
+    padding:20px;
+    margin:15px 0;
+    border-radius:12px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+.badge{
+    display:inline-block;
+    padding:6px 12px;
+    border-radius:20px;
+    background:#4A00E0;
+    color:white;
+    margin-top:10px;
+    font-size:14px;
+}
+
+.progress{
+    width:100%;
+    height:10px;
+    background:#ddd;
+    border-radius:10px;
+    overflow:hidden;
+    margin-top:10px;
+}
+
+.progress-bar{
+    height:100%;
+    background:#4A00E0;
+    width:0%;
+}
+</style>
+
+</head>
+
+<body>
+
+<nav>
+<h2>Rahma Tech Academy</h2>
+<a href="index.html" style="color:white;text-decoration:none;">الرئيسية</a>
+</nav>
+
+<div class="container">
+
+<h1>👋 أهلاً <span id="user"></span></h1>
+
+<div class="card">
+
+<h3>🔥 التقدم</h3>
+
+<p>النقاط (XP): <span id="xp"></span></p>
+<p>المستوى: <span id="level"></span></p>
+
+<div class="badge" id="badge"></div>
+
+<div class="progress">
+<div class="progress-bar" id="progressBar"></div>
+</div>
+
+</div>
+
+<div class="card">
+
+<h3>📚 الكورس</h3>
+
+<p>الكورس الحالي: <span id="course"></span></p>
+<p>آخر درس: <span id="lesson"></span></p>
+<p>نتيجة الاختبار: <span id="quizScore"></span></p>
+
+</div>
+
+<div class="card">
+
+<h3>🎓 الشهادة</h3>
+<p id="cert">لم تحصل على شهادة بعد</p>
+
+</div>
+
+</div>
+
+<script>
+
+// ===== البيانات =====
+let user = localStorage.getItem("username") || "Guest";
+let course = localStorage.getItem("course") || "لم يبدأ";
+let lesson = parseInt(localStorage.getItem("lesson") || 0);
+let xp = parseInt(localStorage.getItem("xp") || 0);
+let quiz = localStorage.getItem("quiz") || "not taken";
+let score = localStorage.getItem("quizScore");
+
+// ===== المستوى =====
+let level = 1;
+if(xp >= 30) level = 2;
+if(xp >= 60) level = 3;
+if(xp >= 90) level = 4;
+
+// ===== العرض =====
+document.getElementById("user").innerText = user;
+document.getElementById("xp").innerText = xp;
+document.getElementById("level").innerText = level;
+document.getElementById("course").innerText = course;
+document.getElementById("lesson").innerText = lesson;
+document.getElementById("quizScore").innerText = score ? score + "/3" : "لم يتم الاختبار";
+
+// ===== Badge =====
+let badge = document.getElementById("badge");
+
+if(level == 1) badge.innerText = "🌱 مبتدئ";
+else if(level == 2) badge.innerText = "🚀 متعلم";
+else if(level == 3) badge.innerText = "🔥 محترف";
+else badge.innerText = "👑 خبير";
+
+// ===== Progress Bar =====
+let progress = (xp % 30) / 30 * 100;
+document.getElementById("progressBar").style.width = progress + "%";
+
+// ===== الشهادة =====
+if(lesson >= 3 && quiz == "pass"){
+    document.getElementById("cert").innerHTML =
+    "🎉 لديك شهادة جاهزة في كورس <b>" + course + "</b>";
+}else{
+    document.getElementById("cert").innerText =
+    "لم تحصل على شهادة بعد";
+}
+
+</script>
+
+</body>
+</html>

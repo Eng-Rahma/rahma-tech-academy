@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>Design Course - Rahma Tech Academy</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial;
+    direction:rtl;
+    background: linear-gradient(to bottom,#f5f7ff,#ffffff);
+}
+
+nav{
+    background:#1fa2ff;
+    color:white;
+    padding:15px;
+    display:flex;
+    justify-content:space-between;
+}
+
+.container{display:flex;}
+
+.sidebar{
+    width:25%;
+    background:white;
+    padding:20px;
+    height:100vh;
+}
+
+.lesson{
+    padding:10px;
+    margin:8px 0;
+    background:#e9f5ff;
+    cursor:pointer;
+    border-radius:8px;
+}
+
+.lesson:hover{background:#d6ecff;}
+
+.content{
+    width:75%;
+    padding:30px;
+}
+
+iframe{
+    width:100%;
+    height:420px;
+    border-radius:10px;
+}
+
+/* quiz */
+#quizBox{
+    margin-top:20px;
+    padding:20px;
+    background:#fff;
+    border-radius:12px;
+}
+
+/* certificate */
+#certBox{
+    display:none;
+    margin-top:20px;
+    padding:25px;
+    border:4px solid #4A00E0;
+    border-radius:12px;
+    background:#f5f7ff;
+    text-align:center;
+}
+</style>
+
+</head>
+
+<body>
+
+<nav>
+<h2>Rahma Tech Academy</h2>
+<a href="index.html" style="color:white;">الرئيسية</a>
+</nav>
+
+<div class="container">
+
+<div class="sidebar">
+<h3>دروس التصميم 🎨</h3>
+
+<div class="lesson" onclick="show(1)">Photoshop</div>
+<div class="lesson" onclick="show(2)">Colors</div>
+<div class="lesson" onclick="show(3)">UI Design</div>
+</div>
+
+<div class="content">
+
+<h1 id="title">Photoshop Basics</h1>
+
+<iframe id="video"
+src="https://www.youtube.com/embed/IyR_uYsRdPs"
+allowfullscreen></iframe>
+
+<p id="desc">تعلم أساسيات التصميم</p>
+
+<!-- QUIZ -->
+<div id="quizBox">
+
+<h2>📝 اختبار التصميم</h2>
+
+<p>1- Photoshop يُستخدم في؟</p>
+<button onclick="answer(1,true)">التصميم</button>
+<button onclick="answer(1,false)">البرمجة</button>
+<button onclick="answer(1,false)">الشبكات</button>
+
+<br><br>
+
+<p>2- UI يعني؟</p>
+<button onclick="answer(2,true)">واجهة المستخدم</button>
+<button onclick="answer(2,false)">قاعدة بيانات</button>
+<button onclick="answer(2,false)">نظام تشغيل</button>
+
+<br><br>
+
+<p>3- UX يهتم بـ؟</p>
+<button onclick="answer(3,true)">تجربة المستخدم</button>
+<button onclick="answer(3,false)">الكود</button>
+<button onclick="answer(3,false)">الأجهزة</button>
+
+<br><br>
+
+<button onclick="finishQuiz()" style="background:green;color:white;padding:10px;border:none;border-radius:8px;">
+إنهاء الاختبار
+</button>
+
+<p id="quizResult"></p>
+
+</div>
+
+<!-- CERTIFICATE -->
+<div id="certBox">
+
+<h2>🎓 شهادة إتمام</h2>
+<p id="certText"></p>
+<p id="certDate"></p>
+
+</div>
+
+<button onclick="finishCourse()" style="margin-top:15px;padding:10px 20px;background:#4A00E0;color:white;border:none;border-radius:8px;">
+🎓 إنهاء الكورس
+</button>
+
+<button onclick="downloadCert()" style="margin-top:10px;padding:10px 20px;background:green;color:white;border:none;border-radius:8px;">
+📥 تحميل الشهادة PDF
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+let score = 0;
+let answered = {};
+
+// quiz
+function answer(q, isCorrect){
+if(answered[q]) return;
+answered[q] = true;
+if(isCorrect) score++;
+}
+
+function finishQuiz(){
+localStorage.setItem("quizScore", score);
+
+if(score >= 2){
+document.getElementById("quizResult").innerText =
+"🎉 ممتاز! نجحت بدرجة " + score + "/3";
+localStorage.setItem("quiz", "pass");
+}else{
+document.getElementById("quizResult").innerText =
+"❌ حاول مرة أخرى. درجتك " + score + "/3";
+localStorage.setItem("quiz", "fail");
+}
+}
+
+// lessons
+function show(n){
+
+let video=document.getElementById("video");
+let title=document.getElementById("title");
+let desc=document.getElementById("desc");
+
+localStorage.setItem("lesson", n);
+localStorage.setItem("course", "Design");
+
+let xp = parseInt(localStorage.getItem("xp") || 0);
+xp += 10;
+localStorage.setItem("xp", xp);
+
+if(n==1){
+video.src="https://www.youtube.com/embed/IyR_uYsRdPs";
+title.innerText="Photoshop";
+desc.innerText="أساسيات الفوتوشوب";
+}
+
+if(n==2){
+video.src="https://www.youtube.com/embed/2Co3hZQ9K7k";
+title.innerText="Colors";
+desc.innerText="نظرية الألوان";
+}
+
+if(n==3){
+video.src="https://www.youtube.com/embed/3JluqTojuME";
+title.innerText="UI Design";
+desc.innerText="تصميم واجهات المستخدم";
+}
+
+}
+
+// certificate
+function finishCourse(){
+
+let user = localStorage.getItem("username");
+let course = localStorage.getItem("course");
+let lesson = localStorage.getItem("lesson");
+let quiz = localStorage.getItem("quiz");
+
+if(lesson == 3 && quiz == "pass"){
+
+document.getElementById("certBox").style.display = "block";
+
+document.getElementById("certText").innerText =
+"🎉 مبروك " + user + " حصل على شهادة إتمام كورس " + course;
+
+document.getElementById("certDate").innerText =
+"📅 التاريخ: " + new Date().toLocaleDateString();
+
+}else{
+alert("لازم تخلص الدروس وتنجح في الاختبار");
+}
+
+}
+
+// PDF
+function downloadCert(){
+
+const { jsPDF } = window.jspdf;
+
+html2canvas(document.getElementById("certBox")).then(canvas => {
+
+let img = canvas.toDataURL("image/png");
+
+let pdf = new jsPDF();
+
+pdf.addImage(img, "PNG", 10, 10, 180, 100);
+
+pdf.save("certificate.pdf");
+
+});
+
+}
+
+</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+</body>
+</html>

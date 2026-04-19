@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>Kids - Rahma Tech Academy</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial;
+    direction:rtl;
+    background: linear-gradient(to bottom,#fff7e6,#ffffff);
+}
+
+nav{
+    background:#f7971e;
+    color:white;
+    padding:15px;
+    display:flex;
+    justify-content:space-between;
+}
+
+.container{
+    text-align:center;
+    padding:40px;
+}
+
+iframe{
+    width:80%;
+    height:420px;
+    border-radius:10px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+/* certificate */
+#certBox{
+    display:none;
+    margin-top:20px;
+    padding:25px;
+    border:4px solid #4A00E0;
+    border-radius:12px;
+    background:#f5f7ff;
+}
+</style>
+
+</head>
+
+<body>
+
+<nav>
+<h2>Rahma Tech Academy</h2>
+<a href="index.html" style="color:white;">الرئيسية</a>
+</nav>
+
+<div class="container">
+
+<h1>🎮 Kids Coding Course</h1>
+
+<iframe id="video"
+src="https://www.youtube.com/embed/6Vb5G9W5XzA"
+allowfullscreen></iframe>
+
+<p id="desc">تعلم البرمجة بطريقة ممتعة للأطفال</p>
+
+<br>
+
+<button onclick="nextLesson()" style="padding:10px 20px;background:#f7971e;color:white;border:none;border-radius:8px;">
+▶ الدرس التالي
+</button>
+
+<button onclick="finishCourse()" style="padding:10px 20px;background:#4A00E0;color:white;border:none;border-radius:8px;">
+🎓 إنهاء الكورس
+</button>
+
+<!-- CERTIFICATE -->
+<div id="certBox">
+
+<h2>🎓 شهادة إتمام</h2>
+
+<p id="certText"></p>
+<p id="certDate"></p>
+
+</div>
+
+</div>
+
+<script>
+
+let lesson = parseInt(localStorage.getItem("kidsLesson")) || 1;
+localStorage.setItem("course", "Kids");
+
+// الدروس
+function nextLesson(){
+
+let video = document.getElementById("video");
+let desc = document.getElementById("desc");
+
+lesson++;
+
+if(lesson == 2){
+video.src = "https://www.youtube.com/embed/1z5A8g7Q";
+desc.innerText = "تعلم البرمجة بالألعاب 🎮";
+}
+
+if(lesson == 3){
+video.src = "https://www.youtube.com/embed/8ZcmTl_1ER8";
+desc.innerText = "مشروع لعبة بسيطة للأطفال 👾";
+}
+
+if(lesson > 3){
+lesson = 3;
+alert("خلصت كل الدروس 👏");
+}
+
+localStorage.setItem("kidsLesson", lesson);
+
+// XP
+let xp = parseInt(localStorage.getItem("xp") || 0);
+xp += 10;
+localStorage.setItem("xp", xp);
+
+}
+
+// الشهادة
+function finishCourse(){
+
+let user = localStorage.getItem("username");
+let course = "Kids";
+let lastLesson = localStorage.getItem("kidsLesson");
+
+if(lastLesson == 3){
+
+    document.getElementById("certBox").style.display = "block";
+
+    document.getElementById("certText").innerText =
+    "🎉 مبروك " + user + " أكمل كورس " + course;
+
+    document.getElementById("certDate").innerText =
+    "📅 التاريخ: " + new Date().toLocaleDateString();
+
+}else{
+    alert("لازم تخلص كل الدروس الأول");
+}
+
+}
+
+</script>
+
+</body>
+</html>

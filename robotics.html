@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>Robotics - Rahma Tech Academy</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial;
+    direction:rtl;
+    background: linear-gradient(to bottom,#f5f7ff,#ffffff);
+}
+
+nav{
+    background:#00b09b;
+    color:white;
+    padding:15px;
+    display:flex;
+    justify-content:space-between;
+    box-shadow:0 2px 15px rgba(0,0,0,0.15);
+}
+
+.container{display:flex;}
+
+.sidebar{
+    width:25%;
+    background:white;
+    padding:20px;
+    height:100vh;
+}
+
+.lesson{
+    padding:10px;
+    margin:8px 0;
+    background:#e6fff9;
+    cursor:pointer;
+    border-radius:8px;
+}
+
+.lesson:hover{
+    background:#cffff3;
+}
+
+.content{
+    width:75%;
+    padding:30px;
+}
+
+iframe{
+    width:100%;
+    height:420px;
+    border-radius:10px;
+}
+
+#quizBox{
+    margin-top:20px;
+    padding:20px;
+    background:#fff;
+    border-radius:12px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+#certBox{
+    display:none;
+    margin-top:20px;
+    padding:20px;
+    border:3px solid #4A00E0;
+    border-radius:12px;
+    background:#f5f7ff;
+    text-align:center;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+<h2>Rahma Tech Academy</h2>
+<a href="index.html" style="color:white;">الرئيسية</a>
+</nav>
+
+<div class="container">
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+<h3>دروس الروبوتيكس 🤖</h3>
+
+<div class="lesson" onclick="show(1)">Arduino Basics</div>
+<div class="lesson" onclick="show(2)">Sensors</div>
+<div class="lesson" onclick="show(3)">Mini Robot</div>
+</div>
+
+<!-- CONTENT -->
+<div class="content">
+
+<h1 id="title">Arduino Basics</h1>
+
+<iframe id="video"
+src="https://www.youtube.com/embed/DPqiIzK97KQ"
+allowfullscreen></iframe>
+
+<p id="desc">تعلم أساسيات Arduino</p>
+
+<!-- QUIZ -->
+<div id="quizBox">
+
+<h2>🤖 اختبار الروبوتيكس</h2>
+
+<p>1- الروبوت يحتاج إلى؟</p>
+<button onclick="answer(1,true)">برمجة + حساسات</button>
+<button onclick="answer(1,false)">ألوان فقط</button>
+<button onclick="answer(1,false)">صور</button>
+
+<br><br>
+
+<p>2- Arduino هو؟</p>
+<button onclick="answer(2,true)">لوحة تحكم إلكترونية</button>
+<button onclick="answer(2,false)">برنامج تصميم</button>
+<button onclick="answer(2,false)">موقع ويب</button>
+
+<br><br>
+
+<p>3- الحساس يستخدم لـ؟</p>
+<button onclick="answer(3,true)">قراءة البيئة</button>
+<button onclick="answer(3,false)">الرسم</button>
+<button onclick="answer(3,false)">الطباعة</button>
+
+<br><br>
+
+<button onclick="finishQuiz()" style="background:green;color:white;padding:10px;border:none;border-radius:8px;">
+إنهاء الاختبار
+</button>
+
+<p id="quizResult"></p>
+</div>
+
+<!-- CERTIFICATE -->
+<div id="certBox">
+<h2>🎓 شهادة إتمام</h2>
+<p id="certText"></p>
+<p id="certDate"></p>
+</div>
+
+<button onclick="finishCourse()" style="margin-top:15px;padding:10px 20px;background:#4A00E0;color:white;border:none;border-radius:8px;">
+🎓 إنهاء الكورس
+</button>
+
+<button onclick="downloadCert()" style="margin-top:10px;padding:10px 20px;background:green;color:white;border:none;border-radius:8px;">
+📥 تحميل الشهادة PDF
+</button>
+
+</div>
+</div>
+
+<!-- LIBS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<script>
+
+let score = 0;
+let answered = {};
+
+// quiz
+function answer(q, isCorrect){
+    if(answered[q]) return;
+    answered[q] = true;
+    if(isCorrect) score++;
+}
+
+function finishQuiz(){
+    localStorage.setItem("quizScore", score);
+
+    if(score >= 2){
+        document.getElementById("quizResult").innerText =
+        "🎉 ممتاز! نجحت بدرجة " + score + "/3";
+
+        localStorage.setItem("quiz", "pass");
+    } else {
+        document.getElementById("quizResult").innerText =
+        "❌ حاول مرة أخرى. درجتك " + score + "/3";
+
+        localStorage.setItem("quiz", "fail");
+    }
+}
+
+// lessons
+function show(n){
+
+let video=document.getElementById("video");
+let title=document.getElementById("title");
+let desc=document.getElementById("desc");
+
+localStorage.setItem("lesson", n);
+localStorage.setItem("course", "Robotics");
+
+// XP
+let xp = localStorage.getItem("xp") || 0;
+xp = parseInt(xp);
+xp += 10;
+localStorage.setItem("xp", xp);
+
+if(n==1){
+video.src="https://www.youtube.com/embed/DPqiIzK97KQ";
+title.innerText="Arduino Basics";
+desc.innerText="أساسيات Arduino";
+}
+
+if(n==2){
+video.src="https://www.youtube.com/embed/2i5a9V0pY4Y";
+title.innerText="Sensors";
+desc.innerText="الحساسات";
+}
+
+if(n==3){
+video.src="https://www.youtube.com/embed/1XlV8pZ2a3s";
+title.innerText="Mini Robot";
+desc.innerText="مشروع روبوت صغير";
+}
+
+}
+
+// certificate
+function finishCourse(){
+
+let user = localStorage.getItem("username");
+let course = localStorage.getItem("course");
+let lesson = localStorage.getItem("lesson");
+let quiz = localStorage.getItem("quiz");
+
+if(lesson == 3 && quiz == "pass"){
+
+    document.getElementById("certBox").style.display = "block";
+
+    document.getElementById("certText").innerText =
+    "🎉 مبروك " + user + " حصل على شهادة " + course;
+
+    document.getElementById("certDate").innerText =
+    "📅 " + new Date().toLocaleDateString();
+
+} else {
+    alert("لازم تخلص الدروس وتنجح في الاختبار");
+}
+}
+
+// PDF
+function downloadCert(){
+
+const { jsPDF } = window.jspdf;
+
+html2canvas(document.getElementById("certBox")).then(canvas => {
+
+let img = canvas.toDataURL("image/png");
+
+let pdf = new jsPDF();
+
+pdf.addImage(img, "PNG", 10, 10, 180, 100);
+
+pdf.save("certificate.pdf");
+
+});
+
+}
+
+</script>
+
+</body>
+</html>
